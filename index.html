@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Women Safety SOS</title>
+</head>
+<body>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+    <div class="container">
+        <h1>Women Safety SOS</h1>
+        <p>One click emergency alert with live location</p>
+
+        <button class="sos-btn" onclick="sendSOS()">I AM NOT SAFE</button>
+
+        <p id="status"></p>
+
+        <div class="footer">
+            Emergency use only
+        </div>
+    </div>
+
+    <script>
+        function sendSOS() {
+            if (!navigator.geolocation) {
+                alert("Location not supported");
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    fetch("/send_alert", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            latitude: lat,
+                            longitude: lon
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        document.getElementById("status").innerText = data.status;
+                    });
+                },
+                function () {
+                    alert("Location permission denied!");
+                }
+            );
+        }
+    </script>
+</body>
+</html>
