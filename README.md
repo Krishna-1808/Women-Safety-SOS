@@ -1,0 +1,1 @@
+This project majorly focuses on Women Safety SOS. It is an AI driven website that works for Women Safety, when women login to the website and then by just clicking "I AM NOT SAFE" her live location and the message reaches to her near and dear ones.
